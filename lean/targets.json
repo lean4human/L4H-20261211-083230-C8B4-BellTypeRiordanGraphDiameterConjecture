@@ -9,5 +9,36 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261211-083230-C8B4-BellTypeRiordanGraphDiameterConjecture",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For every integer $n\\ge 4$ and every io-decomposable Bell-type Riordan graph $G_n(g,zg)$ of order $n$, prove or refute\n$$\n2=\\operatorname{diam}(PG_n)\\le \\operatorname{diam}(G_n(g,zg))\\le \\operatorname{diam}(CG_n).\n$$\n\nMoreover, prove or refute the following uniqueness assertion. Fix a single generating series $g$ for which the family $G_n(g,zg)$ is io-decomposable at every positive order. If $\\operatorname{diam}(G_n(g,zg))=2$ for every $n\\ge 4$, then $G_n(g,zg)=PG_n$ as labelled graphs at every positive order.",
+          "title": "The diameter conjecture for io-decomposable Bell-type Riordan graphs",
+          "value": "The conjecture compares the diameter of each proper Bell-type Riordan graph with odd-vertex self-similarity to those of the Pascal and Catalan graphs of the same order. It also asks whether the Pascal family is the unique family of this kind whose diameter stays two at every order starting at four."
+        },
+        "zh": {
+          "statement": "对每个整数 $n\\ge 4$ 及每个 $n$ 阶io-可分解贝尔型 Riordan 图 $G_n(g,zg)$，证明或否证\n$$\n2=\\operatorname{diam}(PG_n)\\le \\operatorname{diam}(G_n(g,zg))\\le \\operatorname{diam}(CG_n).\n$$\n\n另请证明或否证以下唯一性断言。固定同一个生成级数 $g$，使图族 $G_n(g,zg)$ 在每个正整数阶都 io-可分解。若对每个 $n\\ge 4$ 都有 $\\operatorname{diam}(G_n(g,zg))=2$，则在每个正整数阶都有 $G_n(g,zg)=PG_n$，其中等号表示带标号图相等。",
+          "title": "io 可分解贝尔型 Riordan 图的直径猜想",
+          "value": "猜想将奇数标号诱导子图具有自相似性的正规贝尔型 Riordan 图，与同阶 Pascal 图和 Catalan 图作直径比较，并问 Pascal 图族是否是这一类图族中唯一从四阶起始终具有直径二的图族。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Gi-Sang Cheon",
+          "Ji-Hwan Jung",
+          "Sergey Kitaev",
+          "Seyed Ahmad Mojallal"
+        ],
+        "locator": "Riordan graphs II: Spectral properties, first arXiv version, section Five, Conjecture Five dot One, printed and PDF page twenty-one.",
+        "path": "README.md",
+        "prior_credit": "Cheon, Jung, Kitaev and Mojallal attribute the diameter conjecture to their companion paper Riordan graphs I: Structural properties, cited as reference three in the spectral paper. The complete statement here follows the verified restatement in the spectral paper.",
+        "revision": "0591ce9809a69de2c23c427430b3dcd0f82974e1",
+        "sha256": "bbe2e7f6e6b13176462e84955dab1ce7ed7e757b93eecca9b777e3998f5e0f03"
+      },
+      "state": "preparing",
+      "target_digest": "26cb6c8cffb2d99db79887b4d3066f6752c99f5e1a1b4977acffe5f6306dc5f1"
+    }
+  }
 }
