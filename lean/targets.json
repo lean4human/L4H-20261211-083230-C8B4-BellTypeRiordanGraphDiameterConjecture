@@ -24,6 +24,30 @@
           "value": "猜想将奇数标号诱导子图具有自相似性的正规贝尔型 Riordan 图，与同阶 Pascal 图和 Catalan 图作直径比较，并问 Pascal 图族是否是这一类图族中唯一从四阶起始终具有直径二的图族。"
         }
       },
+      "review": {
+        "boundary_cases": "The first order in the comparison is four, where labels two and four are distinct and nonadjacent. The smaller orders in the uniqueness conclusion are initial labelled subgraphs of order four.",
+        "correspondence": {
+          "conclusion": "The first part asserts Pascal diameter two and the stated two ordered bounds. The second part gives labelled equality with Pascal at every positive order.",
+          "correspondence": "Adding one to each finite index gives the source label. The coefficient offsets and the placement of the order quantifiers preserve the source graph and family assertions.",
+          "definitions": "The source coefficient rule, the ordered odd block, the named comparator series, and the least uniform bound on walks give the definitions used in the proposition.",
+          "hypotheses": "The comparison requires proper odd decomposition separately at each tested order from four. Uniqueness fixes one proper odd-decomposable family and imposes exact diameter two throughout that range.",
+          "reviewer": "site-review-FZlQLbkQuL7rCOHhZMhxAEH__ZtCztucbSBfwndxwDg",
+          "scope": "The complete affirmative conjunction is fixed for proof or refutation. The same paper raises separate degree, inertia, nullity, and Catalan singular-order questions.",
+          "source_statement": "Conjecture Five dot One on page twenty-one of the first spectral preprint gives the full diameter chain and the uniqueness of the Pascal family. The authors attribute it to their structural companion paper."
+        },
+        "dependencies": "Section Two gives the graph convention and comparison families. Section Three fixes the odd block ordering in use and Section Four gives the Pascal universal vertex. The Lean target imports only Mathlib.",
+        "domains": "The orders and lengths are natural numbers. The vertices form the finite type of the specified order. Generating series have integer coefficients and define adjacency by parity.",
+        "evidence": {
+          "audit_sha256": "beaaafc4836e2b26e3f1897eda8873af52d2a20e34a157ba418bf708d8c9c521",
+          "owner_pull_request": 1,
+          "proposal_sha256": "79ea6aaa961d9c7f0c3bb8676c010f2a903e7077cfd252d1ad374da97944f94d"
+        },
+        "nonvacuity": "The Pascal family is proper and odd-self-similar at every positive order. The universal first vertex and the missing even pair give exact diameter two from order four.",
+        "preparer": "site-publication-0591ce9809a69de2c23c427430b3dcd0f82974e1",
+        "reviewer": "site-review-FZlQLbkQuL7rCOHhZMhxAEH__ZtCztucbSBfwndxwDg",
+        "source_sha256": "bbe2e7f6e6b13176462e84955dab1ce7ed7e757b93eecca9b777e3998f5e0f03",
+        "target_digest": "26cb6c8cffb2d99db79887b4d3066f6752c99f5e1a1b4977acffe5f6306dc5f1"
+      },
       "source": {
         "authors": [
           "Gi-Sang Cheon",
@@ -37,7 +61,7 @@
         "revision": "0591ce9809a69de2c23c427430b3dcd0f82974e1",
         "sha256": "bbe2e7f6e6b13176462e84955dab1ce7ed7e757b93eecca9b777e3998f5e0f03"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "26cb6c8cffb2d99db79887b4d3066f6752c99f5e1a1b4977acffe5f6306dc5f1"
     }
   }
