@@ -1,0 +1,114 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $g\\in\\mathbb Z[[z]]$ and put $f(z)=zg(z)$. The graph $G_n(g,f)$ is simple and undirected with vertex labels $1,\\ldots,n$. For $1\\le j<i\\le n$, the labels $i$ and $j$ are adjacent exactly when\n$$\n[z^{i-2}]\\,g(z)f(z)^{j-1}\\equiv 1\\pmod{2}.\n$$",
+      "id": "bell-adjacency",
+      "lean_fragment": "let adj := fun (g : PowerSeries ℤ) (i j : ℕ) =>\n    i ≠ j ∧\n      PowerSeries.coeff (max i j - 1)\n        (g * (PowerSeries.X * g) ^ (min i j)) % 2 = 1",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "In the Bell case, io-decomposability means that the graph is proper, the even-labelled vertices induce a null graph, and the odd-labelled vertices induce $G_{\\lceil n/2\\rceil}(g,zg)$ via the natural relabelling $r\\mapsto 2r-1$. Properness here means $g(0)\\equiv 1\\pmod{2}$, which makes consecutive labels adjacent.",
+      "id": "proper-io-decomposition",
+      "lean_fragment": "let ioAt := fun (n : ℕ) (g : PowerSeries ℤ) =>\n    PowerSeries.coeff 0 g % 2 = 1 ∧\n      (∀ i j : ℕ, 2 * i < n → 2 * j < n →\n        (adj g (2 * i) (2 * j) ↔ adj g i j)) ∧\n      (∀ i j : ℕ, 2 * i + 1 < n → 2 * j + 1 < n →\n        ¬ adj g (2 * i + 1) (2 * j + 1))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The diameter is the maximum shortest-path distance, equivalently the least integer $d\\ge 0$ such that every pair of vertices is joined by a walk of length at most $d$.",
+      "id": "diameter",
+      "lean_fragment": "let walkBound := fun (n : ℕ) (g : PowerSeries ℤ) (d : ℕ) =>\n    ∀ u v : Fin n, ∃ (len : ℕ) (p : ℕ → Fin n),\n      len ≤ d ∧ p 0 = u ∧ p len = v ∧\n        ∀ k : ℕ, k < len → adj g (p k).val (p (k + 1)).val\n  let diameterIs := fun (n : ℕ) (g : PowerSeries ℤ) (d : ℕ) =>\n    walkBound n g d ∧ ∀ e : ℕ, walkBound n g e → d ≤ e",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The Pascal graph is $PG_n=G_n(P,zP)$ with $P(z)=\\sum_{k\\ge 0}z^k=1/(1-z)$.",
+      "id": "pascal-series",
+      "lean_fragment": "let pascal : PowerSeries ℤ := PowerSeries.mk (fun _ : ℕ => (1 : ℤ))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The Catalan graph is $CG_n=G_n(C,zC)$ with\n$$\nC(z)=\\sum_{k\\ge 0}\\frac{1}{k+1}\\binom{2k}{k}z^k.\n$$",
+      "id": "catalan-series",
+      "lean_fragment": "let catalan : PowerSeries ℤ :=\n    PowerSeries.mk (fun k : ℕ => Int.ofNat (Nat.choose (2 * k) k / (k + 1)))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For every integer $n\\ge 4$ and every io-decomposable Bell-type Riordan graph $G_n(g,zg)$ of order $n$, prove or refute\n$$\n2=\\operatorname{diam}(PG_n)\\le \\operatorname{diam}(G_n(g,zg))\\le \\operatorname{diam}(CG_n).\n$$",
+      "id": "diameter-comparison",
+      "lean_fragment": "(∀ n : ℕ, 4 ≤ n → ∀ g : PowerSeries ℤ, ioAt n g →\n    diameterIs n pascal 2 ∧\n      ∃ d c : ℕ, diameterIs n g d ∧ diameterIs n catalan c ∧ 2 ≤ d ∧ d ≤ c)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Moreover, prove or refute the following uniqueness assertion. Fix a single generating series $g$ for which the family $G_n(g,zg)$ is io-decomposable at every positive order. If $\\operatorname{diam}(G_n(g,zg))=2$ for every $n\\ge 4$, then $G_n(g,zg)=PG_n$ as labelled graphs at every positive order.",
+      "id": "all-orders-uniqueness",
+      "lean_fragment": "(∀ g : PowerSeries ℤ,\n    (∀ n : ℕ, 1 ≤ n → ioAt n g) →\n    (∀ n : ℕ, 4 ≤ n → diameterIs n g 2) →\n    ∀ n : ℕ, 1 ≤ n → ∀ i j : Fin n,\n      (adj g i.val j.val ↔ adj pascal i.val j.val))",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-0591ce9809a69de2c23c427430b3dcd0f82974e1",
+  "reading": {
+    "en": {
+      "contribution": "The formal proposition includes the two diameter bounds and the family uniqueness assertion. It specifies edges by coefficient parity and defines diameter through the least uniform bound for walks joining vertex pairs.",
+      "credit": "Gi-Sang Cheon, Ji-Hwan Jung, Sergey Kitaev and Seyed Ahmad Mojallal state this conjecture in the first preprint of their paper on spectral properties of Riordan graphs and attribute it to their companion paper on structural properties.",
+      "motivation": "The conjecture compares the diameter of isomorphically odd Bell type Riordan graphs with the Pascal and Catalan diameters at every order from four onward. It also asks whether the Pascal family is the only such family obtained from one series that has diameter two at every order in that range.",
+      "statement": "For every integer $n\\ge 4$ and every io-decomposable Bell-type Riordan graph $G_n(g,zg)$ of order $n$, prove or refute\n$$\n2=\\operatorname{diam}(PG_n)\\le \\operatorname{diam}(G_n(g,zg))\\le \\operatorname{diam}(CG_n).\n$$\n\nMoreover, prove or refute the following uniqueness assertion. Fix a single generating series $g$ for which the family $G_n(g,zg)$ is io-decomposable at every positive order. If $\\operatorname{diam}(G_n(g,zg))=2$ for every $n\\ge 4$, then $G_n(g,zg)=PG_n$ as labelled graphs at every positive order.",
+      "title": "The diameter conjecture for io-decomposable Bell-type Riordan graphs"
+    },
+    "zh": {
+      "contribution": "形式化完整保留直径比较和图族唯一性两项义务。用级数系数的奇偶性确定边，用连接任意顶点对的游走长度的最小统一上界确定直径，并在所有阶沿用同一个生成级数。",
+      "credit": "Gi-Sang Cheon、Ji-Hwan Jung、Sergey Kitaev 和 Seyed Ahmad Mojallal 在关于 Riordan 图谱性质的预印本第一版中陈述该猜想，并将其归于同一组作者关于结构性质的姊妹篇。",
+      "motivation": "猜想比较四阶及以上的 io 可分解贝尔型 Riordan 图与同阶 Pascal 图和 Catalan 图的直径，并询问由同一生成级数给出、在这些阶数上始终具有直径二的此类图族是否只有 Pascal 图族。",
+      "statement": "对每个整数 $n\\ge 4$ 及每个 $n$ 阶io-可分解贝尔型 Riordan 图 $G_n(g,zg)$，证明或否证\n$$\n2=\\operatorname{diam}(PG_n)\\le \\operatorname{diam}(G_n(g,zg))\\le \\operatorname{diam}(CG_n).\n$$\n\n另请证明或否证以下唯一性断言。固定同一个生成级数 $g$，使图族 $G_n(g,zg)$ 在每个正整数阶都 io-可分解。若对每个 $n\\ge 4$ 都有 $\\operatorname{diam}(G_n(g,zg))=2$，则在每个正整数阶都有 $G_n(g,zg)=PG_n$，其中等号表示带标号图相等。",
+      "title": "io 可分解贝尔型 Riordan 图的直径猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-083230-C8B4-BellTypeRiordanGraphDiameterConjecture",
+  "review_scope": {
+    "boundary_cases": "The first order in the comparison is four, where labels two and four are distinct and nonadjacent. The smaller orders in the uniqueness conclusion are initial labelled subgraphs of order four.",
+    "correspondence": {
+      "conclusion": "The first part asserts Pascal diameter two and the stated two ordered bounds. The second part gives labelled equality with Pascal at every positive order.",
+      "correspondence": "Adding one to each finite index gives the source label. The coefficient offsets and the placement of the order quantifiers preserve the source graph and family assertions.",
+      "definitions": "The source coefficient rule, the ordered odd block, the named comparator series, and the least uniform bound on walks give the definitions used in the proposition.",
+      "hypotheses": "The comparison requires proper odd decomposition separately at each tested order from four. Uniqueness fixes one proper odd-decomposable family and imposes exact diameter two throughout that range.",
+      "reviewer": "site-review-FZlQLbkQuL7rCOHhZMhxAEH__ZtCztucbSBfwndxwDg",
+      "scope": "The complete affirmative conjunction is fixed for proof or refutation. The same paper raises separate degree, inertia, nullity, and Catalan singular-order questions.",
+      "source_statement": "Conjecture Five dot One on page twenty-one of the first spectral preprint gives the full diameter chain and the uniqueness of the Pascal family. The authors attribute it to their structural companion paper."
+    },
+    "dependencies": "Section Two gives the graph convention and comparison families. Section Three fixes the odd block ordering in use and Section Four gives the Pascal universal vertex. The Lean target imports only Mathlib.",
+    "domains": "The orders and lengths are natural numbers. The vertices form the finite type of the specified order. Generating series have integer coefficients and define adjacency by parity.",
+    "nonvacuity": "The Pascal family is proper and odd-self-similar at every positive order. The universal first vertex and the missing even pair give exact diameter two from order four.",
+    "preparer": "site-publication-0591ce9809a69de2c23c427430b3dcd0f82974e1",
+    "reviewer": "site-review-FZlQLbkQuL7rCOHhZMhxAEH__ZtCztucbSBfwndxwDg",
+    "source_sha256": "bbe2e7f6e6b13176462e84955dab1ce7ed7e757b93eecca9b777e3998f5e0f03",
+    "target_digest": "26cb6c8cffb2d99db79887b4d3066f6752c99f5e1a1b4977acffe5f6306dc5f1"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Gi-Sang Cheon",
+      "Ji-Hwan Jung",
+      "Sergey Kitaev",
+      "Seyed Ahmad Mojallal"
+    ],
+    "locator": "Riordan graphs II: Spectral properties, first arXiv version, section Five, Conjecture Five dot One, printed and PDF page twenty-one.",
+    "path": "README.md",
+    "prior_credit": "Cheon, Jung, Kitaev and Mojallal attribute the diameter conjecture to their companion paper Riordan graphs I: Structural properties, cited as reference three in the spectral paper. The complete statement here follows the verified restatement in the spectral paper.",
+    "revision": "0591ce9809a69de2c23c427430b3dcd0f82974e1",
+    "sha256": "bbe2e7f6e6b13176462e84955dab1ce7ed7e757b93eecca9b777e3998f5e0f03"
+  },
+  "source_digest": "bbe2e7f6e6b13176462e84955dab1ce7ed7e757b93eecca9b777e3998f5e0f03",
+  "sources": {
+    "README.md": {
+      "sha256": "bbe2e7f6e6b13176462e84955dab1ce7ed7e757b93eecca9b777e3998f5e0f03"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  let adj := fun (g : PowerSeries ℤ) (i j : ℕ) =>\n    i ≠ j ∧\n      PowerSeries.coeff (max i j - 1)\n        (g * (PowerSeries.X * g) ^ (min i j)) % 2 = 1\n  let ioAt := fun (n : ℕ) (g : PowerSeries ℤ) =>\n    PowerSeries.coeff 0 g % 2 = 1 ∧\n      (∀ i j : ℕ, 2 * i < n → 2 * j < n →\n        (adj g (2 * i) (2 * j) ↔ adj g i j)) ∧\n      (∀ i j : ℕ, 2 * i + 1 < n → 2 * j + 1 < n →\n        ¬ adj g (2 * i + 1) (2 * j + 1))\n  let pascal : PowerSeries ℤ := PowerSeries.mk (fun _ : ℕ => (1 : ℤ))\n  let catalan : PowerSeries ℤ :=\n    PowerSeries.mk (fun k : ℕ => Int.ofNat (Nat.choose (2 * k) k / (k + 1)))\n  let walkBound := fun (n : ℕ) (g : PowerSeries ℤ) (d : ℕ) =>\n    ∀ u v : Fin n, ∃ (len : ℕ) (p : ℕ → Fin n),\n      len ≤ d ∧ p 0 = u ∧ p len = v ∧\n        ∀ k : ℕ, k < len → adj g (p k).val (p (k + 1)).val\n  let diameterIs := fun (n : ℕ) (g : PowerSeries ℤ) (d : ℕ) =>\n    walkBound n g d ∧ ∀ e : ℕ, walkBound n g e → d ≤ e\n  (∀ n : ℕ, 4 ≤ n → ∀ g : PowerSeries ℤ, ioAt n g →\n    diameterIs n pascal 2 ∧\n      ∃ d c : ℕ, diameterIs n g d ∧ diameterIs n catalan c ∧ 2 ≤ d ∧ d ≤ c) ∧\n  (∀ g : PowerSeries ℤ,\n    (∀ n : ℕ, 1 ≤ n → ioAt n g) →\n    (∀ n : ℕ, 4 ≤ n → diameterIs n g 2) →\n    ∀ n : ℕ, 1 ≤ n → ∀ i j : Fin n,\n      (adj g i.val j.val ↔ adj pascal i.val j.val))\n",
+    "state": "preparing",
+    "target_digest": "26cb6c8cffb2d99db79887b4d3066f6752c99f5e1a1b4977acffe5f6306dc5f1"
+  },
+  "target_id": "proposition"
+}

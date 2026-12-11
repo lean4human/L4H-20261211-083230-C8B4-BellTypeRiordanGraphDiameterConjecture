@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "For distinct indices the larger zero-based index is at least one, so natural subtraction gives the intended coefficient index.",
+      "clause": "bell-adjacency",
+      "conclusion": "The predicate determines a symmetric adjacency relation with the diagonal excluded by the inequality of the two indices.",
+      "definitions": "Multiplication by the power series indeterminate realizes the Bell parameter. The larger zero-based index minus one and the smaller index give the offsets in Equation Two.",
+      "dependencies": "Only the Mathlib integer and power series operations are used. The given coefficient rule also determines the cross edges.",
+      "hypotheses": "The generating series has integer coefficients. Integer remainder modulo positive two tests odd coefficients of either sign.",
+      "nonvacuity": "An odd constant coefficient makes the relevant coefficient odd for every consecutive pair of labels.",
+      "quantifiers": "The source rule applies to every pair with the larger one-based label strictly above the smaller. The symmetric formula uses the larger and smaller zero-based indices.",
+      "scope_and_credit": "Definition Two dot Two and Equation Two on page three fix labelled adjacency. Section Two dot Two identifies the Bell parameter.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The bounds give the ceiling half and floor half block sizes. At order one the odd block is a singleton and the even block is empty.",
+      "clause": "proper-io-decomposition",
+      "conclusion": "Under the natural odd label ordering, the odd block has the adjacency of the smaller graph built from the same series. The even block is edgeless.",
+      "definitions": "Source odd labels are even zero-based indices. The other parity is represented by the successor of a doubled index.",
+      "dependencies": "This condition uses the same adjacency rule at the given order and in the odd block. The family assertion applies the condition at each positive order.",
+      "hypotheses": "The odd constant coefficient is the Bell properness condition. The other conjuncts impose the odd-block adjacency equivalence and the even-block absence of edges.",
+      "nonvacuity": "The Pascal series has all coefficients one, so it satisfies the coefficient relation in Lemma Two dot Eleven and gives a proper family.",
+      "quantifiers": "The two bounded index pairs range over every pair of odd labels and every pair of even labels respectively, at the particular order.",
+      "scope_and_credit": "Definition Two dot Nine states isomorphism. The ordered convention follows the fixed odd-first ordering of Theorem Two dot Four and the top-left block written in the proof of Theorem Three dot Twelve and in Lemma Three dot Fourteen.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Length zero is available for coincident endpoints. Entries beyond the selected endpoint do not affect the walk.",
+      "clause": "diameter",
+      "conclusion": "The chosen diameter is both a valid uniform bound and less than or equal to every valid bound, which gives its exact value.",
+      "definitions": "The maximum of pairwise shortest-path distances is the least successful uniform walk bound in a finite connected graph.",
+      "dependencies": "The walk encoding uses natural lengths and the explicit adjacency predicate, so the comparison stays within the ordinary connected-graph convention.",
+      "hypotheses": "All tested walks use the finite vertex set. Consecutive-label edges give the needed connectedness in the proper graphs and both comparator families.",
+      "nonvacuity": "The consecutive-label path supplies a finite walk between each vertex pair at every relevant positive order.",
+      "quantifiers": "For every vertex pair the bound requires a length and a sequence, with an adjacent step at each index strictly below the chosen length.",
+      "scope_and_credit": "The paper uses the usual diameter in Conjecture Five dot One. The manuscript states the equivalent definition by walks.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The index zero is included and its coefficient one produces consecutive-label edges at all positive orders.",
+      "clause": "pascal-series",
+      "conclusion": "The resulting graph at each order is the Pascal comparator appearing in both assertions.",
+      "definitions": "The formal geometric series with all coefficients one is the source Pascal series, with the Bell parameter supplied by adjacency.",
+      "dependencies": "Both assertions use this series and the same coefficient constructor as for other Bell graphs.",
+      "hypotheses": "The geometric series is computed formally over the integers, using the inverse of a series whose constant coefficient is one.",
+      "nonvacuity": "The same series defines a connected graph at every positive order, and the paper identifies label one as universal.",
+      "quantifiers": "The coefficient constructor assigns integer one to each natural index. Graph order is supplied separately where the series is used.",
+      "scope_and_credit": "Page three identifies this generating series and Lemma Four dot Ten on page nineteen records the universal vertices.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The degree-zero coefficient is one, giving connectedness of the Catalan comparator by consecutive-label edges.",
+      "clause": "catalan-series",
+      "conclusion": "Applying the Bell adjacency rule to this series yields the Catalan graph of the same order as the graph under comparison.",
+      "definitions": "The coefficient is the central binomial coefficient divided by the successor of the degree. Integrality of Catalan numbers makes the natural division exact.",
+      "dependencies": "This comparator uses Mathlib binomial coefficients, natural division, casting and the standard power series constructor.",
+      "hypotheses": "The denominator is positive at every degree. The natural quotient is cast to the integer coefficient of the series.",
+      "nonvacuity": "The first four coefficients are one, one, two and five, matching the source example before reduction modulo two.",
+      "quantifiers": "The coefficient constructor ranges over every natural degree, including degree zero, for all graph orders.",
+      "scope_and_credit": "The example on pages three and four and the Bell family list on page five identify this graph family.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The first order is four. The distinct even labels two and four are nonadjacent, providing the lower-bound boundary case.",
+      "clause": "diameter-comparison",
+      "conclusion": "The Pascal diameter equals two. The tested diameter is at least two and at most the Catalan diameter, in the direction of the source chain.",
+      "definitions": "The two natural witnesses are the exact diameters of the tested graph and the same-order Catalan graph.",
+      "dependencies": "The comparison uses both named series and the least-walk-bound definition. The universal-vertex fact supports the Pascal value.",
+      "hypotheses": "The tested graph must be proper and have the required odd and even induced blocks at the chosen order.",
+      "nonvacuity": "The Pascal family supplies admissible graphs. Its universal first vertex and the missing even pair give its exact diameter for the indicated orders.",
+      "quantifiers": "Each natural order at least four and each integer generating series are quantified independently in the first assertion.",
+      "scope_and_credit": "This is the first assertion of Conjecture Five dot One on page twenty-one of the fixed spectral preprint.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Lower orders follow by restriction to initial vertices. The source order-six Catalan matrix has diameter two and a different first row, illustrating the need for the all-orders hypothesis.",
+      "clause": "all-orders-uniqueness",
+      "conclusion": "The graph has precisely the Pascal edges at every positive order. This is equality of labelled graphs after reduction modulo two.",
+      "definitions": "Equality of labelled simple graphs is adjacency equivalence on every pair in the same finite vertex set.",
+      "dependencies": "The same adjacency formula defines all initial labelled subgraphs for one fixed series. It also defines the comparator at each order.",
+      "hypotheses": "The fixed series must give the required odd and even blocks at all positive orders and exact diameter two at every order from four onward.",
+      "nonvacuity": "The Pascal family itself satisfies the odd decomposition condition and has diameter two at every order from four onward.",
+      "quantifiers": "One series is quantified outside both order conditions. The decomposition condition covers every positive order, and the diameter condition starts at order four.",
+      "scope_and_credit": "This is the second assertion of Conjecture Five dot One. The paper starts with labelled graphs. Even a conclusion of isomorphism at all orders forces labelled equality here because the first differing coefficient changes the edge count at its first visible order.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "79ea6aaa961d9c7f0c3bb8676c010f2a903e7077cfd252d1ad374da97944f94d",
+  "repository": "lean4human/L4H-20261211-083230-C8B4-BellTypeRiordanGraphDiameterConjecture",
+  "reviewer_operation": "site-review-FZlQLbkQuL7rCOHhZMhxAEH__ZtCztucbSBfwndxwDg",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Both assertions of Conjecture Five dot One in the fixed spectral preprint are accounted for. The comparison quantifies each graph separately from order four and preserves the Pascal value and both inequality directions. The uniqueness assertion fixes one series at all positive orders and preserves the all-orders implication. The clause audit covers adjacency, decomposition, diameter, and both comparison series.",
+  "source_digest": "bbe2e7f6e6b13176462e84955dab1ce7ed7e757b93eecca9b777e3998f5e0f03",
+  "target_id": "proposition"
+}
